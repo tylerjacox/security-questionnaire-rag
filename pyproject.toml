@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqrag"
+version = "0.1.0"
+description = "Security Questionnaire RAG System - Answer security questionnaires using policy documents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Security Team"}
+]
+dependencies = [
+    "anthropic>=0.18.0",
+    "chromadb>=0.4.0",
+    "sentence-transformers>=2.2.0",
+    "pdfplumber>=0.10.0",
+    "openpyxl>=3.1.0",
+    "click>=8.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+sqrag = "sqrag.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
